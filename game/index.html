@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Kıvılcım'ın Yolu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #10101c; color: #e0e1dd; font-family: system-ui, sans-serif; overflow: hidden; }
+    /* Tüm oyun #app içinde; içindeki "fixed" öğeler #app'e göre konumlanır. */
+    #app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; transform: translateZ(0); }
+    /* Dokunmatik cihaz dikey tutuluyorsa (ekran kilidi açık olsa bile) oyun 90° döndürülür. */
+    @media (orientation: portrait) and (pointer: coarse) {
+      #app { width: 100vh; width: 100dvh; height: 100vw; left: 100vw; transform-origin: top left; transform: rotate(90deg); }
+    }
+    #game { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10,10,20,.75); padding: 12px; z-index: 2; }
+    .overlay[hidden], #download[hidden] { display: none; }
+    .card { background: #232342; border-radius: 14px; padding: 16px 22px; max-width: 420px; max-height: 88%; overflow: auto; text-align: center; box-sizing: border-box; }
+    .card h2 { margin: 0 0 8px; }
+    .card p { margin: 0 0 8px; }
+    fieldset { border: 1px solid #44446a; border-radius: 8px; margin: 8px 0; text-align: left; }
+    label { display: inline-block; margin-right: 14px; }
+    button { background: #ffb02e; color: #1b1b2f; border: 0; border-radius: 8px; padding: 10px 22px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    #controls { display: none; position: fixed; left: 0; right: 0; bottom: 12px; justify-content: space-between; align-items: flex-end; padding: 0 14px; z-index: 1; pointer-events: none; }
+    body.touch #controls { display: flex; }
+    @media (pointer: coarse) { #controls { display: flex; } }
+    #controls button { pointer-events: auto; opacity: .7; width: 68px; height: 68px; border-radius: 50%; font-size: 26px; padding: 0; margin-right: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+    /* Sağ alttaki "Powered by Netlify" yazısı zıplama düğmesini kapatmasın. */
+    #controls button[data-touch="jump"] { margin: 0 0 64px 0; }
+    #download { position: fixed; top: 8px; right: 8px; z-index: 3; font-size: 12px; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="game"></div>
+
+    <div id="survey" class="overlay" hidden>
+      <form id="survey-form" class="card">
+        <h2>Kıvılcım'ın Yolu</h2>
+        <p id="consent"></p>
+        <fieldset>
+          <legend>Oyun deneyimin</legend>
+          <label><input type="radio" name="experience" value="hic" required> Hiç</label>
+          <label><input type="radio" name="experience" value="biraz"> Biraz</label>
+          <label><input type="radio" name="experience" value="cok"> Çok</label>
+        </fieldset>
+        <fieldset>
+          <legend>Neyle oynuyorsun?</legend>
+          <label><input type="radio" name="device" value="klavye" required> Klavye</label>
+          <label><input type="radio" name="device" value="dokunmatik"> Dokunmatik</label>
+        </fieldset>
+        <button type="submit">Kabul ediyorum, başla</button>
+      </form>
+    </div>
+
+    <div id="panel" class="overlay" hidden>
+      <div class="card">
+        <h2 id="panel-title"></h2>
+        <p id="panel-text"></p>
+        <button id="panel-button" type="button"></button>
+      </div>
+    </div>
+
+    <div id="controls">
+      <div>
+        <button type="button" data-touch="left">◀</button>
+        <button type="button" data-touch="right">▶</button>
+      </div>
+      <button type="button" data-touch="jump">▲</button>
+    </div>
+
+    <button id="download" type="button" hidden>CSV indir</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/logger.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/churn.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Ham ve işlenmiş oyuncu verisi depoya girmez: Supabase'den indirilir (README'ye bak).
+data/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Editör ve araç dosyaları
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
