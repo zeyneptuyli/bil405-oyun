@@ -116,6 +116,21 @@ python ml/modeli_oyuna_aktar.py                 # C=1, hedef duyarlılık 0.8
 3. `game` klasörünü Netlify'a yeniden yükle.
 4. Bağlantıyı **1. turda oynamamış** kişilere gönder. Oyuncular rastgele `acik` / `kapali` gruplarına düşer.
 
+## İzleme ve yeniden eğitme (`ml/tur2_izleme.py`)
+```
+python ml/tur2_izleme.py data/events_rows.csv     # iki turun olaylarını içeren CSV
+```
+- 2. turdan çıkarılanlar: `data/tur2_test_oyunculari.txt` içindeki test oyunları ve 1. turda da
+  oynamış oyuncular. 2. tur deneme tablosu `data/attempts_tur2.csv` olarak yazılır.
+- **İzleme:** 1. tur modelleri 2. tur oyuncularında test edilir. Lojistik regresyon için oyuna
+  gömülen modelin kendisi (`game/js/model.js` katsayıları) kullanılır. Sonuçlar `kapali` grup
+  (oyun 1. turla aynı, temiz test) ve `acik` grup (model müdahale etti) için ayrı raporlanır.
+- **Yeniden eğitme:** 2. tur oyuncuları GroupKFold ile katlara bölünür; her katta
+  A = oyundaki model, B = 1. tur + diğer katlardaki 2. tur oyuncularıyla yeniden eğitilen model,
+  aynı görülmemiş oyuncularda karşılaştırılır. Aynısı doğrusal regresyon için de yapılır.
+- **Oyuncu tipleri:** 1. turun kümeleri sabit tutulur, 2. tur oyuncuları bu kümelere atanır.
+- Çıktılar `sonuclar/zeynep/tur2/`.
+
 ## Olay mantığı (etiketler için)
 - Bir deneme (`attempt_id`) `level_start` ile başlar; `death` ya da `level_complete` ile biter.
 - İkisi de yoksa oyuncu deneme sürerken ayrılmıştır.

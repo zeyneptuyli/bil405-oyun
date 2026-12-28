@@ -1,0 +1,7 @@
+# 2. tur analizine girmeyecek test oyunları (her satıra bir player_id).
+# 26.12.2026 19:31-19:44 UTC arasında, bağlantı paylaşılmadan önce Zeynep'in yaptığı denemeler.
+# 1. turda da görünen oyuncular ayrıca otomatik çıkarılır (ml/tur2_izleme.py).
+c87ca662-6da9-49fb-a703-844bf9a6276c
+f51a708d-0384-402f-ad93-52b443632506
+56b28977-d587-4a88-b54c-52ec071a63dc
+bdc41921-2b0d-4a67-ba45-d8733eb70945

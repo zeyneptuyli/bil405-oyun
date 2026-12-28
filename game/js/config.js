@@ -8,11 +8,11 @@ window.CONFIG = {
   TABLE: 'events',
 
   // Verileri ayırmak için: 'pilot', 'tur1', 'tur2'
-  GAME_VERSION: 'tur1',
+  GAME_VERSION: 'tur2',
 
   // 1: herkeste zorluk sabit, ab_group boş.
   // 2: oyuncular rastgele 'acik' / 'kapali' gruplarına ayrılır.
-  ROUND: 1,
+  ROUND: 2,
 
   BASE_DIFFICULTY: 1.0,
 
